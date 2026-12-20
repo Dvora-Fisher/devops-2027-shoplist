@@ -17,6 +17,8 @@ spec:
     spec:
       containers:
         - name: stats
+          resources:
+            {{- toYaml .Values.stats.resources | nindent 12 }}
           image: {{ .Values.stats.image.repository }}:{{ .Values.stats.image.tag }}
           imagePullPolicy: {{ .Values.imagePullPolicy }}
           env:
