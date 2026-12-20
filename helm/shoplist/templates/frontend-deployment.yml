@@ -15,6 +15,8 @@ spec:
     spec:
       containers:
         - name: frontend
+          resources:
+            {{- toYaml .Values.frontend.resources | nindent 12 }}
           image: {{ .Values.frontend.image.repository }}:{{ .Values.frontend.image.tag }}
           imagePullPolicy: {{ .Values.imagePullPolicy }}
           ports:
